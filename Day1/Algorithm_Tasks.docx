@@ -1,0 +1,49 @@
+Count pairs(Brute force)
+
+step 1: Initialize a c=0
+Step 2: n=length of numbers
+Step 3: Iterate i from 0 to n-2
+Step 4: Iterate j from i+1 to n-1
+Step 5: If numbers[i]+numbers[j]==target c+=1
+Step 6: Return c
+
+Recommend batch(Heuristic)
+
+Step 1: Initialize b=-1 and ans=None
+Step 2: For each x in batches
+Step 3: If x.seats0 continue
+Step 4: Initialize s=0
+Step 5: If x.coursecourse s+=1
+Step 6: If x.session==session s+=1
+Step 7: If x.seats<=max_size s+=1
+Step 8: If s>b set b=s and ans=x.id
+Step 9: Return ans
+
+Waitlist allocation(Greedy)
+
+Step 1: Initialize r={X:3, Y:2, Z:2}, alloc lists for each batch, and w=[]
+Step 2: For each p in learners
+Step 3: Set ok=False
+Step 4: For each x in batches (in order)
+Step 5: If r[x]>0 add p to alloc[x], r[x]-=1, set ok=True, and break
+Step 6: If ok==False append p to w
+Step 7: Return alloc and w
+
+Count the steps (Divide and Conquer)
+
+Step 1: Initialize l=0, h=length of ids - 1, and k=0
+Step 2: While l<=h
+Step 3: Increment k+=1
+Step 4: Set m=(l+h)//2
+Step 5: If ids[m]==target return (m, k)
+Step 6: Else if ids[m]<target set l=m+1
+Step 7: Else set h=m-1
+Step 8: Return (-1, k)
+
+Climbing Stairs (Dynamic Programming)
+
+Step 1: Initialize dp array of size n+1 with 0
+Step 2: Set base cases dp[0]=1 and dp[1]=1
+Step 3: Iterate i from 2 to n
+Step 4: Set dp[i]=dp[i-1]+dp[i-2]
+Step 5: Return dp[n]
